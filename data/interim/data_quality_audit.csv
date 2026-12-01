@@ -1,0 +1,9 @@
+check,count
+customer_rows,250
+subscription_snapshot_rows,2227
+duplicate_customer_ids,0
+missing_customer_ids,0
+missing_subscription_customer_ids,0
+duplicate_subscription_customer_month,0
+nonpositive_monthly_price,0
+unknown_customer_links,0
