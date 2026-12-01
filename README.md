@@ -4,7 +4,17 @@ Internship Project 2 for Qveto Technologies. This repository analyzes recurring 
 
 ## Data status
 
-The workspace currently has no real source dataset. `src/generate_demo_data.py` creates clearly labeled synthetic CSV data for pipeline development and demonstration. Synthetic findings must not be presented as real business conclusions. Replace it with the approved source tables and update the scripts before final analysis.
+The workspace currently has no real SaaS source dataset. `src/generate_demo_data.py` creates clearly labeled synthetic CSV data for pipeline development and demonstration. The demo contains 50,000 synthetic customers and 440,789 subscription snapshots across January 2025 to June 2026. Synthetic findings must not be presented as real business conclusions.
+
+Run the complete analytics pipeline with:
+
+```powershell
+python src/generate_demo_data.py
+python src/build_saas_analytics.py
+python -m unittest discover -s tests -v
+```
+
+No NASA or ISRO files are available in this workspace and those datasets do not provide customer subscription, billing, or acquisition data. They should not be mixed into this SaaS project as substitute source records.
 
 ## Repository structure
 

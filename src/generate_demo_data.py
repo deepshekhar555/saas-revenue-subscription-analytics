@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 
 rng = np.random.default_rng(20261201)
-customer_ids = np.arange(1001, 1251)
+customer_ids = np.arange(1001, 51001)
 customers = pd.DataFrame({
     "customer_id": customer_ids,
     "acquisition_channel": rng.choice(["organic", "paid_search", "partner", "event"], len(customer_ids), p=[0.35, 0.30, 0.20, 0.15]),
