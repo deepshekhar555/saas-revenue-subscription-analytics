@@ -94,7 +94,26 @@ kpis = pd.DataFrame(month_records)
 for column in ["mrr", "new_mrr", "expansion_mrr", "contraction_mrr", "churned_mrr"]:
     kpis[column] = kpis[column].round(2)
 kpis["net_new_mrr"] = (kpis.new_mrr + kpis.expansion_mrr - kpis.contraction_mrr - kpis.churned_mrr).round(2)
+kpis["opening_mrr"] = kpis["mrr"].shift(1).fillna(0).round(2)
+kpis["bridge_closing_mrr"] = (
+    kpis["opening_mrr"]
+    + kpis["new_mrr"]
+    + kpis["expansion_mrr"]
+    - kpis["contraction_mrr"]
+    - kpis["churned_mrr"]
+).round(2)
+kpis["bridge_variance"] = (kpis["mrr"] - kpis["bridge_closing_mrr"]).round(2)
 kpis.to_csv(PROCESSED / "monthly_saas_kpis.csv", index=False)
+
+bridge = kpis[[
+    "reporting_month", "opening_mrr", "new_mrr", "expansion_mrr",
+    "contraction_mrr", "churned_mrr", "bridge_closing_mrr", "mrr", "bridge_variance"
+]]
+bridge.to_csv(PROCESSED / "mrr_revenue_bridge.csv", index=False)
+
+reconciliation = bridge[bridge["bridge_variance"].abs() > 0.01]
+if not reconciliation.empty:
+    reconciliation.to_csv(INTERIM / "mrr_reconciliation_failures.csv", index=False)
 
 monthly_segment = (active.groupby(["snapshot_month", "plan", "acquisition_channel"], as_index=False)
                    .agg(active_customers=("customer_id", "nunique"), active_subscriptions=("subscription_id", "nunique"), mrr=("monthly_price", "sum")))
