@@ -39,3 +39,13 @@ Acquisition marketing spend divided by new attributed customers. Calculate only 
 ## LTV
 
 Attributable customer revenue or contribution margin expected over the customer relationship. Requires adequate revenue history and explicit assumptions.
+
+For the demo implementation, LTV is a contribution proxy: cumulative observed monthly recurring revenue multiplied by synthetic gross margin. It is not a forecast and should not be shown as a realized lifetime value.
+
+## CAC
+
+Monthly marketing spend by acquisition channel divided by new attributed customers in the same month and channel. The demo has marketing spend and customer acquisition-channel fields. Organic acquisition spend is $0 because no spend was supplied.
+
+## Revenue bridge
+
+Opening MRR plus New MRR plus Expansion MRR minus Contraction MRR minus Churned MRR equals closing MRR. Reconciliation checks should fail if the bridge differs from the direct closing-MRR calculation.

@@ -58,12 +58,13 @@ Do not infer causation from correlation, remove unusual records without document
 
 ## Deliverables checklist
 
-- [ ] Source-data inventory and data dictionary
-- [ ] Data-quality report
-- [ ] Validated monthly KPI tables
-- [ ] Subscription movement analysis
-- [ ] Cohort retention analysis
-- [ ] CAC/LTV or documented why unsupported
+- [x] Source-data inventory and data dictionary
+- [x] Data-quality report
+- [x] Validated monthly KPI tables
+- [x] Subscription movement analysis
+- [x] Cohort retention analysis
+- [x] Synthetic CAC/LTV proxy with explicit limitations
+- [ ] Real-source validation and values from approved SaaS data
 - [ ] Power BI dashboard or accessible export
 - [ ] Final revenue report
 - [ ] Short presentation

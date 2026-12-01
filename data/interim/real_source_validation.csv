@@ -1,0 +1,5 @@
+file,status,missing_required_columns,row_count
+customers.csv,missing,acquisition_channel|country|currency|customer_id,0
+subscriptions.csv,missing,billing_interval|currency|customer_id|plan|recurring_price|start_date|status|subscription_id,0
+subscription_events.csv,missing,cancellation_reason|customer_id|event_id|event_month|event_type,0
+marketing_spend.csv,missing,acquisition_channel|marketing_spend|month,0
