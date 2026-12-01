@@ -64,7 +64,10 @@ Do not infer causation from correlation, remove unusual records without document
 - [x] Subscription movement analysis
 - [x] Cohort retention analysis
 - [x] Synthetic CAC/LTV proxy with explicit limitations
-- [ ] Real-source validation and values from approved SaaS data
-- [ ] Power BI dashboard or accessible export
-- [ ] Final revenue report
+- [x] Real public customer-churn analysis and segment comparisons
+- [x] Power BI-ready CSV exports
+- [x] Final real-data analytical report
+- [ ] Approved production SaaS billing/event source
+- [ ] Production MRR movement, CAC, and LTV validation
+- [ ] Power BI dashboard file or final dashboard export
 - [ ] Short presentation
