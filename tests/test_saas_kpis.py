@@ -1,4 +1,6 @@
+import csv
 import unittest
+from pathlib import Path
 
 
 class ManualKPITest(unittest.TestCase):
@@ -28,6 +30,13 @@ class ManualKPITest(unittest.TestCase):
         churned_mrr = 100.0
         result = churned_mrr / starting_mrr * 100 if starting_mrr else 0.0
         self.assertEqual(result, 0.0)
+
+    def test_real_public_overview_is_populated(self):
+        root = Path(__file__).resolve().parents[1]
+        with open(root / "data" / "processed" / "real_subscription_overview.csv", newline="", encoding="utf-8") as file:
+            row = next(csv.DictReader(file))
+        self.assertEqual(int(row["total_customers"]), 7043)
+        self.assertEqual(int(row["churned_customers"]), 1869)
 
 
 if __name__ == "__main__":
