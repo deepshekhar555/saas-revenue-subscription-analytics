@@ -1,0 +1,69 @@
+table 'Public Contract Churn'
+	lineageTag: 5815b0a1-8efd-4895-a5de-8dc3725bf571
+
+	column 'Contract'
+		dataType: string
+		lineageTag: 053eb0e6-7ef0-4bcd-84b1-b2a3da36cc31
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customers'
+		dataType: int64
+		lineageTag: 0fc8c4f3-56bf-4b52-b049-71bc95c2780f
+		summarizeBy: none
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'churned_customers'
+		dataType: int64
+		lineageTag: a9749fa3-0ceb-4e91-9d57-674d2e3e3ffc
+		summarizeBy: none
+		sourceColumn: churned_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'average_monthly_charges'
+		dataType: double
+		lineageTag: 14fa871b-510b-48d5-a752-3d0dcf51eda2
+		summarizeBy: none
+		sourceColumn: average_monthly_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'average_tenure_months'
+		dataType: double
+		lineageTag: 2af12b08-6948-4b0c-b5bf-2e707d490de2
+		summarizeBy: none
+		sourceColumn: average_tenure_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customer_churn_pct'
+		dataType: double
+		lineageTag: afee3032-5976-46f2-b4a4-0c39f645c7ff
+		summarizeBy: none
+		sourceColumn: customer_churn_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Customer Churn %' = DIVIDE(SUM('Public Contract Churn'[churned_customers]), SUM('Public Contract Churn'[customers])) * 100
+		formatString: 0.0
+		lineageTag: 268d5b5d-a1d4-494b-94e5-d2ac00092d77
+
+	partition 'Public Contract Churn' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Contract", "customers", "churned_customers", "average_monthly_charges", "average_tenure_months", "customer_churn_pct"}, {
+				    {"Month-to-month", 3875, 1655, 66.3984903225806, 18.0366451612903, 42.7096774193548},
+				    {"One year", 1473, 166, 65.0486082824168, 42.0448065173116, 11.2695179904956},
+				    {"Two year", 1695, 48, 60.770412979351, 56.7351032448378, 2.83185840707965}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Contract", type text}, {"customers", Int64.Type}, {"churned_customers", Int64.Type}, {"average_monthly_charges", type number}, {"average_tenure_months", type number}, {"customer_churn_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

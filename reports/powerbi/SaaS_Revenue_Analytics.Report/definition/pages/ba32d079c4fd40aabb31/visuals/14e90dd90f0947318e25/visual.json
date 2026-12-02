@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "14e90dd90f0947318e25",
+  "position": {
+    "x": 30,
+    "y": 404,
+    "z": 1000,
+    "height": 282,
+    "width": 1220,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "reporting_month"
+                }
+              },
+              "queryRef": "SaaS KPIs.reporting_month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "New MRR"
+                }
+              },
+              "queryRef": "SaaS KPIs.New MRR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "Expansion MRR"
+                }
+              },
+              "queryRef": "SaaS KPIs.Expansion MRR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "Contraction MRR Outflow"
+                }
+              },
+              "queryRef": "SaaS KPIs.Contraction MRR Outflow"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "Churned MRR Outflow"
+                }
+              },
+              "queryRef": "SaaS KPIs.Churned MRR Outflow"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "SaaS KPIs"
+                  }
+                },
+                "Property": "reporting_month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

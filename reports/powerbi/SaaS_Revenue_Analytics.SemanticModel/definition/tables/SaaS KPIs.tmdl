@@ -1,0 +1,188 @@
+table 'SaaS KPIs'
+	lineageTag: 17884da0-9737-439f-99ce-6560e5ad5d94
+
+	column 'reporting_month'
+		dataType: dateTime
+		lineageTag: 02f1c2ec-5a05-47ba-9bfd-a14e8d1e6eec
+		summarizeBy: none
+		sourceColumn: reporting_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'active_customers'
+		dataType: int64
+		lineageTag: 939c8472-f2b1-444a-a952-20bd34c80520
+		summarizeBy: none
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'active_subscriptions'
+		dataType: int64
+		lineageTag: 54aabbb7-03ca-4843-b7ee-562ea5408ba6
+		summarizeBy: none
+		sourceColumn: active_subscriptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'mrr'
+		dataType: double
+		lineageTag: c8696a0a-006e-4a7d-983a-e1dbf504cbd9
+		summarizeBy: none
+		sourceColumn: mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'new_mrr'
+		dataType: double
+		lineageTag: e1456a40-885d-452e-b502-c8491419adc0
+		summarizeBy: none
+		sourceColumn: new_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'expansion_mrr'
+		dataType: double
+		lineageTag: becf6171-c19c-4638-9831-1f46ec5f6669
+		summarizeBy: none
+		sourceColumn: expansion_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'contraction_mrr'
+		dataType: double
+		lineageTag: 8e9c2ae0-63ff-4ca0-a2b7-0fbcb9becf5c
+		summarizeBy: none
+		sourceColumn: contraction_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'churned_mrr'
+		dataType: double
+		lineageTag: f01f2155-016a-42fb-abcd-4cbaac196955
+		summarizeBy: none
+		sourceColumn: churned_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'new_customers'
+		dataType: int64
+		lineageTag: 3f19eab6-135e-487b-99d2-0be829d91fd7
+		summarizeBy: none
+		sourceColumn: new_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'lost_customers'
+		dataType: int64
+		lineageTag: ee8b8339-5670-4db3-ad56-d86ccdb63285
+		summarizeBy: none
+		sourceColumn: lost_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customer_churn_pct'
+		dataType: double
+		lineageTag: 3665dd96-2d5c-4794-9c59-0ce7eb886439
+		summarizeBy: none
+		sourceColumn: customer_churn_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'revenue_churn_pct'
+		dataType: double
+		lineageTag: bccea88d-2bc9-46f6-9cc2-35972b1a817a
+		summarizeBy: none
+		sourceColumn: revenue_churn_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'net_new_mrr'
+		dataType: double
+		lineageTag: 61505b3c-1bff-42a2-accc-c50ef40bf5be
+		summarizeBy: none
+		sourceColumn: net_new_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'opening_mrr'
+		dataType: double
+		lineageTag: f54ac028-df32-4226-aa41-3a4a3b17fd75
+		summarizeBy: none
+		sourceColumn: opening_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'bridge_closing_mrr'
+		dataType: double
+		lineageTag: af589c89-262c-4d7c-af3a-1cb535680577
+		summarizeBy: none
+		sourceColumn: bridge_closing_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'bridge_variance'
+		dataType: double
+		lineageTag: bf8766d3-d1fc-4b53-a6fe-790cc491293b
+		summarizeBy: none
+		sourceColumn: bridge_variance
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'MRR' = SUM('SaaS KPIs'[mrr])
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 274d9162-b798-4a15-a60c-9447c8cbb144
+
+	measure 'New MRR' = SUM('SaaS KPIs'[new_mrr])
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 2d5ffdbc-e0fa-4a27-aba8-67cbf11a1bbc
+
+	measure 'Expansion MRR' = SUM('SaaS KPIs'[expansion_mrr])
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 33a2eebc-e9d7-4f8d-b30b-59d26418bdac
+
+	measure 'Contraction MRR' = SUM('SaaS KPIs'[contraction_mrr])
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: f78a3ce0-e23e-467f-a693-e31d5d67de95
+
+	measure 'Churned MRR' = SUM('SaaS KPIs'[churned_mrr])
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 3d5c0dc9-6546-4e2a-b2ad-65c756bb4a7c
+
+	measure 'Contraction MRR Outflow' = -[Contraction MRR]
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 3a32547e-4d43-4939-a494-b19cd312b2d5
+
+	measure 'Churned MRR Outflow' = -[Churned MRR]
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 662e4f91-e165-400b-88a0-3bd6d120e49d
+
+	partition 'SaaS KPIs' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"reporting_month", "active_customers", "active_subscriptions", "mrr", "new_mrr", "expansion_mrr", "contraction_mrr", "churned_mrr", "new_customers", "lost_customers", "customer_churn_pct", "revenue_churn_pct", "net_new_mrr", "opening_mrr", "bridge_closing_mrr", "bridge_variance"}, {
+				    {#date(2025, 1, 1), 2710, 2710, 149023.08, 149023.08, 0, 0, 0, 2710, 0, 0, 0, 149023.08, 0, 149023.08, 0},
+				    {#date(2025, 2, 1), 5446, 5446, 295840.33, 149063.08, 0, 0, 2245.83, 2784, 48, 1.7712, 1.507, 146817.25, 149023.08, 295840.33, 0},
+				    {#date(2025, 3, 1), 8029, 8029, 432418.92, 140656.5, 0, 0, 4077.92, 2656, 73, 1.3404, 1.3784, 136578.58, 295840.33, 432418.91, 0.01},
+				    {#date(2025, 4, 1), 10611, 10611, 576019.08, 147665, 0, 0, 4064.83, 2672, 90, 1.1209, 0.94, 143600.17, 432418.92, 576019.09, -0.01},
+				    {#date(2025, 5, 1), 13304, 13304, 723913.25, 155064.33, 0, 0, 7170.17, 2813, 120, 1.1309, 1.2448, 147894.16, 576019.08, 723913.24, 0.01},
+				    {#date(2025, 6, 1), 15902, 15902, 862764.83, 146787.75, 0, 0, 7936.17, 2750, 152, 1.1425, 1.0963, 138851.58, 723913.25, 862764.83, 0},
+				    {#date(2025, 7, 1), 18472, 18472, 1001648, 148455.25, 0, 0, 9572.08, 2741, 171, 1.0753, 1.1095, 138883.17, 862764.83, 1001648, 0},
+				    {#date(2025, 8, 1), 20999, 20999, 1139256.67, 149020.25, 0, 0, 11411.58, 2743, 216, 1.1693, 1.1393, 137608.67, 1001648, 1139256.67, 0},
+				    {#date(2025, 9, 1), 23394, 23394, 1269490.08, 144314.5, 0, 0, 14081.08, 2669, 274, 1.3048, 1.236, 130233.42, 1139256.67, 1269490.09, -0.01},
+				    {#date(2025, 10, 1), 25884, 25884, 1403349, 147509.08, 0, 0, 13650.17, 2739, 249, 1.0644, 1.0752, 133858.91, 1269490.08, 1403348.99, 0.01},
+				    {#date(2025, 11, 1), 28303, 28303, 1535712.08, 148257.08, 0, 0, 15894, 2722, 303, 1.1706, 1.1326, 132363.08, 1403349, 1535712.08, 0},
+				    {#date(2025, 12, 1), 30672, 30672, 1665780, 150154.67, 0, 0, 20086.75, 2704, 335, 1.1836, 1.308, 130067.92, 1535712.08, 1665780, 0},
+				    {#date(2026, 1, 1), 32990, 32990, 1794952.75, 148119.75, 0, 0, 18947, 2667, 349, 1.1378, 1.1374, 129172.75, 1665780, 1794952.75, 0},
+				    {#date(2026, 2, 1), 35220, 35220, 1917075, 144751.33, 0, 0, 22629.08, 2628, 398, 1.2064, 1.2607, 122122.25, 1794952.75, 1917075, 0},
+				    {#date(2026, 3, 1), 37543, 37543, 2044906.5, 150310.25, 0, 0, 22478.75, 2741, 418, 1.1868, 1.1726, 127831.5, 1917075, 2044906.5, 0},
+				    {#date(2026, 4, 1), 39821, 39821, 2167993.92, 146684.17, 0, 0, 23596.75, 2720, 442, 1.1773, 1.1539, 123087.42, 2044906.5, 2167993.92, 0},
+				    {#date(2026, 5, 1), 42073, 42073, 2293297.83, 150869.58, 0, 0, 25565.67, 2722, 470, 1.1803, 1.1792, 125303.91, 2167993.92, 2293297.83, 0},
+				    {#date(2026, 6, 1), 44225, 44225, 2412324.92, 145199.25, 0, 0, 26172.17, 2648, 496, 1.1789, 1.1412, 119027.08, 2293297.83, 2412324.91, 0.01}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"reporting_month", type date}, {"active_customers", Int64.Type}, {"active_subscriptions", Int64.Type}, {"mrr", type number}, {"new_mrr", type number}, {"expansion_mrr", type number}, {"contraction_mrr", type number}, {"churned_mrr", type number}, {"new_customers", Int64.Type}, {"lost_customers", Int64.Type}, {"customer_churn_pct", type number}, {"revenue_churn_pct", type number}, {"net_new_mrr", type number}, {"opening_mrr", type number}, {"bridge_closing_mrr", type number}, {"bridge_variance", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

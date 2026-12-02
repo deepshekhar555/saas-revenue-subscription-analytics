@@ -39,4 +39,6 @@ It writes monthly KPIs, channel CAC, the current-MRR contribution proxy, and the
 
 ## Native Power BI
 
-Power BI Desktop was installed from Microsoft Store and launched successfully on this Windows machine. No `.pbix` has been created or validated yet: the approved Stripe exports are still missing, so a report cannot be populated or reconciled against production records. The DAX measures and model handoff are preparatory materials, not a validated native Power BI model.
+Power BI Desktop was installed from Microsoft Store on this Windows machine. A PBIP demo project is available at `reports/powerbi/SaaS_Revenue_Analytics.pbip`. It contains a SaaS summary page based on the project's synthetic monthly KPI CSV and a separate public Telco churn benchmark page. The pages are explicitly labeled so the public benchmark is not presented as SaaS revenue, CAC, or LTV.
+
+The generated project has 15 JSON definition files, two report pages, and two semantic-model tables; JSON parsing passed. Attempts to open it in Desktop did not load the project (the Desktop windows remained on “Untitled”), so the PBIP is not Desktop-validated and no `.pbix` has been created. The project embeds summary data and is not connected to refreshable source files. Approved Stripe exports remain absent, so no production report, source reconciliation, or production MRR/CAC/LTV validation is available. The DAX measures and model handoff are preparatory materials, not a validated production model.
