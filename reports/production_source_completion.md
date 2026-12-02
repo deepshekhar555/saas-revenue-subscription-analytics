@@ -2,7 +2,7 @@
 
 ## Production source
 
-No billing provider or approved production export was supplied in this workspace. The safest source choice is a read-only export from the billing system the business already uses, accompanied by finance/marketing spend exports. Do not select or claim Stripe (or another provider) without confirming it is the live source of record.
+Stripe was identified by the project owner as the approved billing source. Use read-only Stripe exports plus approved marketing-spend and gross-margin records. Stripe data must be normalized into these files under `data/raw/`:
 
 The CSV adapter accepts approved source data in `data/raw/` under these exact names:
 
@@ -11,7 +11,7 @@ The CSV adapter accepts approved source data in `data/raw/` under these exact na
 - `subscription_events.csv`
 - `marketing_spend.csv`
 
-Template files document the required fields. The adapter exits when files or required columns are absent and does not produce fake production values. Production calculations have not been run because the source files are not present.
+The owner confirmed the exports will be placed in the workspace, but none of the four production CSVs is present yet. Template files document the required fields. The adapter exits when files or required columns are absent and does not produce fake production values. Production calculations have not been run because the source files are not present.
 
 ## Production MRR, movement, CAC, and LTV
 
@@ -39,4 +39,4 @@ It writes monthly KPIs, channel CAC, the current-MRR contribution proxy, and the
 
 ## Native Power BI
 
-A native `.pbix` cannot be created in this environment because Power BI Desktop is not installed. The Microsoft Store installation attempt failed with error `0x80073cf4` (insufficient disk space), and only about 0.8 GB was free. The DAX measures and model handoff are preparatory materials, not a validated native Power BI model.
+Power BI Desktop was installed from Microsoft Store and launched successfully on this Windows machine. No `.pbix` has been created or validated yet: the approved Stripe exports are still missing, so a report cannot be populated or reconciled against production records. The DAX measures and model handoff are preparatory materials, not a validated native Power BI model.

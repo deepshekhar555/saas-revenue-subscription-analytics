@@ -2,7 +2,7 @@
 
 ## Scope
 
-This handoff prepares a native Power BI model without claiming a `.pbix` was created. Power BI Desktop is not installed in the current environment.
+Power BI Desktop is installed. This handoff still does not claim that a `.pbix` was created: Stripe production exports are not present yet, so the model has not been populated or validated against approved records.
 
 ## Required tables
 
