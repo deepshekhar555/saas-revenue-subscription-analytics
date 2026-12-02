@@ -1,0 +1,96 @@
+// Core measures for the production SaaS Power BI model
+
+Active Subscriptions =
+CALCULATE (
+    DISTINCTCOUNT ( Subscriptions[subscription_id] ),
+    Subscriptions[status] = "active"
+)
+
+MRR =
+SUMX (
+    FILTER ( Subscriptions, Subscriptions[status] = "active" ),
+    VAR MonthlyValue =
+        IF (
+            LOWER ( Subscriptions[billing_interval] ) = "annual",
+            Subscriptions[recurring_price] / 12,
+            Subscriptions[recurring_price]
+        )
+    RETURN
+        MonthlyValue * ( 1 - Subscriptions[discount_pct] ) * Subscriptions[fx_to_usd]
+)
+
+Opening MRR =
+VAR PreviousMonth = EDATE ( MAX ( 'Date'[date] ), -1 )
+VAR PreviousMonthEnd = EOMONTH ( PreviousMonth, 0 )
+RETURN
+CALCULATE (
+    [MRR],
+    'Date'[date] = PreviousMonthEnd
+)
+
+Closing MRR = [MRR]
+
+New MRR =
+SUMX (
+    FILTER ( SubscriptionEvents, SubscriptionEvents[event_type] = "new" ),
+    SubscriptionEvents[new_monthly_value] * SubscriptionEvents[fx_to_usd]
+)
+
+Expansion MRR =
+SUMX (
+    FILTER ( SubscriptionEvents, SubscriptionEvents[event_type] = "upgrade" ),
+    ( SubscriptionEvents[new_monthly_value] - SubscriptionEvents[old_monthly_value] )
+        * SubscriptionEvents[fx_to_usd]
+)
+
+Contraction MRR =
+SUMX (
+    FILTER ( SubscriptionEvents, SubscriptionEvents[event_type] = "downgrade" ),
+    ( SubscriptionEvents[old_monthly_value] - SubscriptionEvents[new_monthly_value] )
+        * SubscriptionEvents[fx_to_usd]
+)
+
+Churned MRR =
+SUMX (
+    FILTER ( SubscriptionEvents, SubscriptionEvents[event_type] = "cancellation" ),
+    SubscriptionEvents[old_monthly_value] * SubscriptionEvents[fx_to_usd]
+)
+
+Net New MRR = [New MRR] + [Expansion MRR] - [Contraction MRR] - [Churned MRR]
+
+Bridge Closing MRR = [Opening MRR] + [Net New MRR]
+
+Bridge Variance = [Closing MRR] - [Bridge Closing MRR]
+
+Customer Churn Rate =
+DIVIDE ( [Lost Customers], [Starting Customers], 0 ) * 100
+
+Revenue Churn Rate =
+DIVIDE ( [Churned MRR], [Opening MRR], 0 ) * 100
+
+New Customers =
+CALCULATE (
+    DISTINCTCOUNT ( Customers[customer_id] ),
+    SubscriptionEvents[event_type] = "new"
+)
+
+Marketing Spend =
+SUMX (
+    MarketingSpend,
+    MarketingSpend[marketing_spend] * MarketingSpend[fx_to_usd]
+)
+
+CAC = DIVIDE ( [Marketing Spend], [New Customers], BLANK() )
+
+Customer Lifetime Revenue =
+SUMX (
+    VALUES ( Customers[customer_id] ),
+    CALCULATE ( SUM ( Subscriptions[monthly_recurring_value] ) )
+)
+
+LTV Contribution =
+SUMX (
+    VALUES ( Customers[customer_id] ),
+    [Customer Lifetime Revenue] *
+    RELATED ( Customers[gross_margin_pct] )
+)

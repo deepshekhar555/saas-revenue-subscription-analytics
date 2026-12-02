@@ -1,0 +1,2 @@
+subscription_id,customer_id,plan,billing_interval,currency,recurring_price,discount_pct,tax_amount,refund_amount,status,start_date,end_date,fx_to_usd
+SUB-001,CUST-001,Growth,monthly,USD,79,0.00,0.00,0.00,active,2026-01-15,,1.0

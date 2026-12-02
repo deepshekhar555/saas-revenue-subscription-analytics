@@ -1,0 +1,2 @@
+event_id,subscription_id,customer_id,event_type,event_date,old_plan,new_plan,old_monthly_value,new_monthly_value,currency,fx_to_usd,cancellation_reason
+EV-001,SUB-001,CUST-001,new,2026-01-15,,,79,,USD,1.0,
