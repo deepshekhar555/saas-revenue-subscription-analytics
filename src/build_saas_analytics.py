@@ -1,6 +1,7 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -16,15 +17,17 @@ customers = pd.read_csv(RAW / "demo_customers.csv")
 snapshots = pd.read_csv(RAW / "demo_subscriptions.csv", parse_dates=["start_date", "snapshot_month", "cancellation_date"])
 snapshots["snapshot_month"] = snapshots["snapshot_month"].dt.to_period("M").dt.to_timestamp()
 snapshots["start_date"] = snapshots["start_date"].dt.to_period("M").dt.to_timestamp()
+duplicate_customer_mask = customers.customer_id.duplicated(keep=False)
+duplicate_snapshot_mask = snapshots.duplicated(["subscription_id", "snapshot_month"], keep=False)
 
 quality = pd.DataFrame([
     {"check": "customer_rows", "passed": len(customers), "failed": 0},
-    {"check": "duplicate_customer_ids", "passed": 0 if customers.customer_id.duplicated().any() else len(customers), "failed": int(customers.customer_id.duplicated().sum())},
+    {"check": "duplicate_customer_ids", "passed": int((~duplicate_customer_mask).sum()), "failed": int(duplicate_customer_mask.sum())},
     {"check": "missing_customer_ids", "passed": int(customers.customer_id.notna().sum()), "failed": int(customers.customer_id.isna().sum())},
     {"check": "missing_subscription_customer_ids", "passed": int(snapshots.customer_id.notna().sum()), "failed": int(snapshots.customer_id.isna().sum())},
     {"check": "unknown_customer_links", "passed": int(snapshots.customer_id.isin(customers.customer_id).sum()), "failed": int((~snapshots.customer_id.isin(customers.customer_id)).sum())},
     {"check": "nonpositive_monthly_price", "passed": int((snapshots.monthly_price > 0).sum()), "failed": int((snapshots.monthly_price <= 0).sum())},
-    {"check": "overlapping_subscription_snapshot_keys", "passed": int(len(snapshots) - snapshots.duplicated(["subscription_id", "snapshot_month"], keep=False).sum()), "failed": int(snapshots.duplicated(["subscription_id", "snapshot_month"], keep=False).sum())},
+    {"check": "overlapping_subscription_snapshot_keys", "passed": int((~duplicate_snapshot_mask).sum()), "failed": int(duplicate_snapshot_mask.sum())},
 ])
 
 clean = snapshots.merge(customers, on="customer_id", how="left", validate="many_to_one")
@@ -104,6 +107,16 @@ kpis["bridge_closing_mrr"] = (
 ).round(2)
 kpis["bridge_variance"] = (kpis["mrr"] - kpis["bridge_closing_mrr"]).round(2)
 kpis.to_csv(PROCESSED / "monthly_saas_kpis.csv", index=False)
+figure, axis = plt.subplots(figsize=(10, 4.5))
+axis.plot(kpis["reporting_month"], kpis["mrr"], color="#087c70", linewidth=2.5)
+axis.fill_between(kpis["reporting_month"], kpis["mrr"], color="#087c70", alpha=0.12)
+axis.set_title("Synthetic SaaS MRR Trend (Demo Data)")
+axis.set_ylabel("Monthly recurring revenue (USD demo units)")
+axis.set_xlabel("Reporting month")
+axis.grid(axis="y", alpha=0.25)
+figure.tight_layout()
+figure.savefig(FIGURES / "synthetic_mrr_trend.png", dpi=160)
+plt.close(figure)
 
 bridge = kpis[[
     "reporting_month", "opening_mrr", "new_mrr", "expansion_mrr",
