@@ -87,3 +87,7 @@ The synthetic subscription snapshots demonstrate SaaS KPI and dashboard behavior
 No approved Stripe exports or production marketing-spend records are included. A strict
 adapter rejects missing/invalid source files instead of creating fabricated production
 results.
+
+## Report checks
+
+`tests/test_report_consistency.py` checks that the report and slides match the latest MRR, customer count, snapshot count and chart files.
