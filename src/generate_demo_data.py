@@ -13,7 +13,7 @@ customers = pd.DataFrame({
     "customer_id": customer_ids,
     "acquisition_channel": acquisition_channel,
     "country": rng.choice(["US", "UK", "CA", "DE"], len(customer_ids), p=[0.45, 0.25, 0.15, 0.15]),
-    "currency": rng.choice(["USD", "GBP", "CAD", "EUR"], len(customer_ids), p=[0.45, 0.25, 0.15, 0.15]),
+    "currency": "USD",
     "gross_margin_pct": rng.uniform(0.62, 0.88, len(customer_ids)).round(4),
 })
 

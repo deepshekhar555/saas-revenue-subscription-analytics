@@ -1,0 +1,5 @@
+file,status,missing_columns,row_count
+customers.csv,missing,acquisition_channel|country|currency|customer_id|customer_status|first_paid_date|gross_margin_pct,0
+subscriptions.csv,missing,billing_interval|currency|customer_id|discount_pct|end_date|fx_to_usd|plan|recurring_price|refund_amount|start_date|status|subscription_id|tax_amount,0
+subscription_events.csv,missing,cancellation_reason|currency|customer_id|event_date|event_id|event_type|fx_to_usd|new_monthly_value|old_monthly_value|subscription_id,0
+marketing_spend.csv,missing,acquisition_channel|currency|fx_to_usd|marketing_spend|month,0

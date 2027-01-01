@@ -22,7 +22,12 @@ marketing["month"] = marketing.month.dt.to_period("M").dt.to_timestamp()
 
 cac = marketing.merge(monthly_acquisition, left_on=["month", "acquisition_channel"], right_on=["acquisition_month", "acquisition_channel"], how="left")
 cac["new_customers"] = cac.new_customers.fillna(0).astype(int)
-cac["cac"] = cac.apply(lambda row: row.marketing_spend / row.new_customers if row.new_customers else float("nan"), axis=1)
+cac["cac"] = cac.apply(
+    lambda row: row.marketing_spend / row.new_customers
+    if row.new_customers and row.marketing_spend > 0
+    else float("nan"),
+    axis=1,
+)
 
 customer_revenue = (subscriptions.groupby("customer_id", as_index=False)
                     .agg(total_mrr_history=("monthly_price", "sum"), active_months=("snapshot_month", "nunique")))
