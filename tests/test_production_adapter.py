@@ -1,3 +1,4 @@
+import importlib.util
 import shutil
 import subprocess
 import sys
@@ -9,6 +10,14 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_production_metrics_module():
+    path = ROOT / "src" / "calculate_production_saas_metrics.py"
+    spec = importlib.util.spec_from_file_location("production_metrics", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class ProductionAdapterTest(unittest.TestCase):
@@ -102,6 +111,12 @@ class ProductionAdapterTest(unittest.TestCase):
                 root / "data" / "processed" / "production_source_reconciliation.csv"
             )
             self.assertEqual(reconciliation.iloc[0].status, "reconciled")
+
+    def test_production_metrics_reject_infinite_numeric_values(self):
+        module = load_production_metrics_module()
+        frame = pd.DataFrame({"fx_to_usd": [1.0, float("inf")]})
+        with self.assertRaisesRegex(SystemExit, "finite numeric values"):
+            module.require_finite(frame, ["fx_to_usd"], "subscriptions")
 
 
 if __name__ == "__main__":
