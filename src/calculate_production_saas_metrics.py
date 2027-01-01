@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +106,12 @@ def require_known_ids(values, known_values, label):
         raise SystemExit(f"{label} contains unknown IDs: {unknown[:10]}")
 
 
+def require_finite(frame, columns, label):
+    for column in columns:
+        if not np.isfinite(frame[column]).all():
+            raise SystemExit(f"{label}.{column} must contain finite numeric values.")
+
+
 def main():
     fail_if_invalid_sources()
     PROCESSED.mkdir(parents=True, exist_ok=True)
@@ -158,12 +165,16 @@ def main():
             frame[column] = pd.to_numeric(frame[column], errors="coerce")
             if frame[column].isna().any():
                 raise SystemExit(f"{label}.{column} must contain numeric values.")
+        require_finite(frame, columns, label)
 
     for column in ["old_monthly_value", "new_monthly_value"]:
         raw_values = events[column]
         events[column] = pd.to_numeric(raw_values, errors="coerce")
         if (events[column].isna() & raw_values.notna()).any():
             raise SystemExit(f"subscription_events.{column} contains non-numeric values.")
+    for column in ["old_monthly_value", "new_monthly_value"]:
+        if not np.isfinite(events[column].dropna()).all():
+            raise SystemExit(f"subscription_events.{column} must contain finite numeric values.")
     event_amounts_required = {
         "new": ["new_monthly_value"],
         "upgrade": ["old_monthly_value", "new_monthly_value"],
