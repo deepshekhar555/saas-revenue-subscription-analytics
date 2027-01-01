@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "7e12e618d76841a69940",
   "position": {
-    "x": 32,
-    "y": 103,
+    "x": 34,
+    "y": 65,
     "z": 5000,
-    "height": 24,
+    "height": 35,
     "width": 1200,
     "tabOrder": 5000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly Recurring Revenue",
+                    "value": "Synthetic project summary data - not Stripe production data; movement is shown as supplied in the monthly summary.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#263E53",
+                      "fontSize": "11pt",
+                      "color": "#526579",
                       "fontWeight": "normal"
                     }
                   }

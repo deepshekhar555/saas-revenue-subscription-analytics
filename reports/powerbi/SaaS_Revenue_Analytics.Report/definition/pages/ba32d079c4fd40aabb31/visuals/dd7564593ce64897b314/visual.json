@@ -3,14 +3,14 @@
   "name": "dd7564593ce64897b314",
   "position": {
     "x": 30,
-    "y": 127,
+    "y": 404,
     "z": 1000,
-    "height": 245,
+    "height": 282,
     "width": 1220,
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,10 +41,49 @@
                       "Entity": "SaaS KPIs"
                     }
                   },
-                  "Property": "MRR"
+                  "Property": "New MRR"
                 }
               },
-              "queryRef": "SaaS KPIs.MRR"
+              "queryRef": "SaaS KPIs.New MRR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "Expansion MRR"
+                }
+              },
+              "queryRef": "SaaS KPIs.Expansion MRR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "Contraction MRR Outflow"
+                }
+              },
+              "queryRef": "SaaS KPIs.Contraction MRR Outflow"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SaaS KPIs"
+                    }
+                  },
+                  "Property": "Churned MRR Outflow"
+                }
+              },
+              "queryRef": "SaaS KPIs.Churned MRR Outflow"
             }
           ]
         }

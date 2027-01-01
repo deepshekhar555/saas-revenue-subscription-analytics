@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ca276a40fbcb4e9aa047",
   "position": {
-    "x": 32,
-    "y": 18,
+    "x": 845,
+    "y": 185,
     "z": 5000,
-    "height": 48,
-    "width": 1210,
+    "height": 160,
+    "width": 390,
     "tabOrder": 5000
   },
   "visual": {
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Customer Churn | Public Telco Dataset",
+                    "value": "Source: project's public Telco churn summary.\n\nCustomer churn is churned customers divided by customers within each contract group.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "25pt",
-                      "color": "#12304A",
-                      "fontWeight": "bold"
+                      "fontSize": "15pt",
+                      "color": "#263E53",
+                      "fontWeight": "normal"
                     }
                   }
                 ]

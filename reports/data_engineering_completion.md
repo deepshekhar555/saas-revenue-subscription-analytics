@@ -27,4 +27,8 @@ Because source records are absent, real CAC, real LTV, real refunds, real curren
 
 ## Current limitation
 
-The expanded generator timed out or was interrupted during NumPy startup in this environment. The previous 50,000-customer and 440,789-snapshot demo remains available and is sufficient for pipeline development. The newly defined source schema is ready for execution once NumPy/Pandas startup is stable or the real approved files are supplied.
+The deterministic demo generator completes locally and creates 50,000 synthetic
+customers, 437,158 subscription snapshots, and 60,697 lifecycle events. NumPy and
+Pandas startup is working. These remain generated test inputs, not production
+evidence. The approved Stripe exports must still be supplied before production
+metrics can be calculated or validated.

@@ -1,9 +1,9 @@
 table 'Public Contract Churn'
-	lineageTag: 5815b0a1-8efd-4895-a5de-8dc3725bf571
+	lineageTag: 26a89f08-ca72-5e2a-bde4-952afcd96ab7
 
 	column 'Contract'
 		dataType: string
-		lineageTag: 053eb0e6-7ef0-4bcd-84b1-b2a3da36cc31
+		lineageTag: 5a3ad2ec-69e3-5b61-94b7-dce6e087e9d5
 		summarizeBy: none
 		sourceColumn: Contract
 
@@ -11,7 +11,7 @@ table 'Public Contract Churn'
 
 	column 'customers'
 		dataType: int64
-		lineageTag: 0fc8c4f3-56bf-4b52-b049-71bc95c2780f
+		lineageTag: 7863fb57-2115-5410-8779-d4d09575fdba
 		summarizeBy: none
 		sourceColumn: customers
 
@@ -19,7 +19,7 @@ table 'Public Contract Churn'
 
 	column 'churned_customers'
 		dataType: int64
-		lineageTag: a9749fa3-0ceb-4e91-9d57-674d2e3e3ffc
+		lineageTag: 98992814-9cc6-53e0-9054-1e93b148df7f
 		summarizeBy: none
 		sourceColumn: churned_customers
 
@@ -27,7 +27,7 @@ table 'Public Contract Churn'
 
 	column 'average_monthly_charges'
 		dataType: double
-		lineageTag: 14fa871b-510b-48d5-a752-3d0dcf51eda2
+		lineageTag: c751dcd9-6c57-57d2-b3a0-8b3b38616f65
 		summarizeBy: none
 		sourceColumn: average_monthly_charges
 
@@ -35,7 +35,7 @@ table 'Public Contract Churn'
 
 	column 'average_tenure_months'
 		dataType: double
-		lineageTag: 2af12b08-6948-4b0c-b5bf-2e707d490de2
+		lineageTag: 568d1bb3-fc67-5730-9ce7-07cca3755cb2
 		summarizeBy: none
 		sourceColumn: average_tenure_months
 
@@ -43,7 +43,7 @@ table 'Public Contract Churn'
 
 	column 'customer_churn_pct'
 		dataType: double
-		lineageTag: afee3032-5976-46f2-b4a4-0c39f645c7ff
+		lineageTag: ebf01e16-a8ab-51dd-b3b9-37845896a45a
 		summarizeBy: none
 		sourceColumn: customer_churn_pct
 
@@ -51,7 +51,7 @@ table 'Public Contract Churn'
 
 	measure 'Customer Churn %' = DIVIDE(SUM('Public Contract Churn'[churned_customers]), SUM('Public Contract Churn'[customers])) * 100
 		formatString: 0.0
-		lineageTag: 268d5b5d-a1d4-494b-94e5-d2ac00092d77
+		lineageTag: 0638726d-516a-52c8-a232-b1698deeb8c9
 
 	partition 'Public Contract Churn' = m
 		mode: import

@@ -40,11 +40,11 @@ Acquisition marketing spend divided by new attributed customers. Calculate only 
 
 Attributable customer revenue or contribution margin expected over the customer relationship. Requires adequate revenue history and explicit assumptions.
 
-For the demo implementation, LTV is a contribution proxy: cumulative observed monthly recurring revenue multiplied by synthetic gross margin. It is not a forecast and should not be shown as a realized lifetime value.
+For the demo implementation, LTV is a contribution proxy: the sum of observed synthetic monthly recurring revenue multiplied by synthetic gross margin. It is not a forecast and should not be shown as a realized lifetime value.
 
 ## CAC
 
-Monthly marketing spend by acquisition channel divided by new attributed customers in the same month and channel. The demo has marketing spend and customer acquisition-channel fields. Organic acquisition spend is $0 because no spend was supplied.
+Monthly marketing spend by acquisition channel divided by new attributed customers in the same month and channel. The demo has synthetic marketing spend and customer acquisition-channel fields. CAC is left blank when no paid spend is recorded (as with the synthetic organic channel); this is not evidence that real organic acquisition has no cost.
 
 ## Revenue bridge
 

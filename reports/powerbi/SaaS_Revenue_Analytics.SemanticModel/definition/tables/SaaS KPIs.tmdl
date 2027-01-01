@@ -1,9 +1,9 @@
 table 'SaaS KPIs'
-	lineageTag: 17884da0-9737-439f-99ce-6560e5ad5d94
+	lineageTag: 9d07cf03-d35e-5c7f-862a-3e960ab7c42b
 
 	column 'reporting_month'
 		dataType: dateTime
-		lineageTag: 02f1c2ec-5a05-47ba-9bfd-a14e8d1e6eec
+		lineageTag: e302510d-4162-56e2-a559-6bf8f778d8bf
 		summarizeBy: none
 		sourceColumn: reporting_month
 
@@ -11,7 +11,7 @@ table 'SaaS KPIs'
 
 	column 'active_customers'
 		dataType: int64
-		lineageTag: 939c8472-f2b1-444a-a952-20bd34c80520
+		lineageTag: bb3475a5-07cd-5e9e-b671-f4c8815ed389
 		summarizeBy: none
 		sourceColumn: active_customers
 
@@ -19,7 +19,7 @@ table 'SaaS KPIs'
 
 	column 'active_subscriptions'
 		dataType: int64
-		lineageTag: 54aabbb7-03ca-4843-b7ee-562ea5408ba6
+		lineageTag: 5c4148d6-dc07-571f-a4b5-549fca4bc54a
 		summarizeBy: none
 		sourceColumn: active_subscriptions
 
@@ -27,7 +27,7 @@ table 'SaaS KPIs'
 
 	column 'mrr'
 		dataType: double
-		lineageTag: c8696a0a-006e-4a7d-983a-e1dbf504cbd9
+		lineageTag: 5b5f750a-dfc7-5115-81ea-cc3cbcd094ff
 		summarizeBy: none
 		sourceColumn: mrr
 
@@ -35,7 +35,7 @@ table 'SaaS KPIs'
 
 	column 'new_mrr'
 		dataType: double
-		lineageTag: e1456a40-885d-452e-b502-c8491419adc0
+		lineageTag: be959ca1-1d8f-5584-a50b-57ae0a95e469
 		summarizeBy: none
 		sourceColumn: new_mrr
 
@@ -43,7 +43,7 @@ table 'SaaS KPIs'
 
 	column 'expansion_mrr'
 		dataType: double
-		lineageTag: becf6171-c19c-4638-9831-1f46ec5f6669
+		lineageTag: 57fa35ab-267a-5224-955e-4aad1f5eabb3
 		summarizeBy: none
 		sourceColumn: expansion_mrr
 
@@ -51,7 +51,7 @@ table 'SaaS KPIs'
 
 	column 'contraction_mrr'
 		dataType: double
-		lineageTag: 8e9c2ae0-63ff-4ca0-a2b7-0fbcb9becf5c
+		lineageTag: 69129948-32ab-536d-8f80-0a1ccc86eb71
 		summarizeBy: none
 		sourceColumn: contraction_mrr
 
@@ -59,7 +59,7 @@ table 'SaaS KPIs'
 
 	column 'churned_mrr'
 		dataType: double
-		lineageTag: f01f2155-016a-42fb-abcd-4cbaac196955
+		lineageTag: b808638b-d3bd-5877-80c5-622a27d787c2
 		summarizeBy: none
 		sourceColumn: churned_mrr
 
@@ -67,7 +67,7 @@ table 'SaaS KPIs'
 
 	column 'new_customers'
 		dataType: int64
-		lineageTag: 3f19eab6-135e-487b-99d2-0be829d91fd7
+		lineageTag: c4bbf9e0-3e73-531d-b90c-c0248ce4b9df
 		summarizeBy: none
 		sourceColumn: new_customers
 
@@ -75,7 +75,7 @@ table 'SaaS KPIs'
 
 	column 'lost_customers'
 		dataType: int64
-		lineageTag: ee8b8339-5670-4db3-ad56-d86ccdb63285
+		lineageTag: 65482dfe-be3e-5374-9528-ee9047e5e1be
 		summarizeBy: none
 		sourceColumn: lost_customers
 
@@ -83,7 +83,7 @@ table 'SaaS KPIs'
 
 	column 'customer_churn_pct'
 		dataType: double
-		lineageTag: 3665dd96-2d5c-4794-9c59-0ce7eb886439
+		lineageTag: ed97a17c-ccf3-5c21-8823-e27471c93d77
 		summarizeBy: none
 		sourceColumn: customer_churn_pct
 
@@ -91,7 +91,7 @@ table 'SaaS KPIs'
 
 	column 'revenue_churn_pct'
 		dataType: double
-		lineageTag: bccea88d-2bc9-46f6-9cc2-35972b1a817a
+		lineageTag: 3a276320-2bec-5604-8cde-1080aef02623
 		summarizeBy: none
 		sourceColumn: revenue_churn_pct
 
@@ -99,7 +99,7 @@ table 'SaaS KPIs'
 
 	column 'net_new_mrr'
 		dataType: double
-		lineageTag: 61505b3c-1bff-42a2-accc-c50ef40bf5be
+		lineageTag: 5ece7b3a-a682-527d-a1ce-dd79aabd99b3
 		summarizeBy: none
 		sourceColumn: net_new_mrr
 
@@ -107,7 +107,7 @@ table 'SaaS KPIs'
 
 	column 'opening_mrr'
 		dataType: double
-		lineageTag: f54ac028-df32-4226-aa41-3a4a3b17fd75
+		lineageTag: fd85af61-a35f-59fe-bad7-2d79238a93cc
 		summarizeBy: none
 		sourceColumn: opening_mrr
 
@@ -115,7 +115,7 @@ table 'SaaS KPIs'
 
 	column 'bridge_closing_mrr'
 		dataType: double
-		lineageTag: af589c89-262c-4d7c-af3a-1cb535680577
+		lineageTag: fd2e6d43-bf52-5c8e-bdd7-7ffcd79d1bcc
 		summarizeBy: none
 		sourceColumn: bridge_closing_mrr
 
@@ -123,7 +123,7 @@ table 'SaaS KPIs'
 
 	column 'bridge_variance'
 		dataType: double
-		lineageTag: bf8766d3-d1fc-4b53-a6fe-790cc491293b
+		lineageTag: 69e915dd-2ee6-5e9f-97b5-103ba9358f7b
 		summarizeBy: none
 		sourceColumn: bridge_variance
 
@@ -131,55 +131,55 @@ table 'SaaS KPIs'
 
 	measure 'MRR' = SUM('SaaS KPIs'[mrr])
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: 274d9162-b798-4a15-a60c-9447c8cbb144
+		lineageTag: 1d9e598f-e316-5ccd-9232-c9e243544fac
 
 	measure 'New MRR' = SUM('SaaS KPIs'[new_mrr])
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: 2d5ffdbc-e0fa-4a27-aba8-67cbf11a1bbc
+		lineageTag: a0815818-ce1d-549e-b811-2c4be8ee9312
 
 	measure 'Expansion MRR' = SUM('SaaS KPIs'[expansion_mrr])
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: 33a2eebc-e9d7-4f8d-b30b-59d26418bdac
+		lineageTag: 7a3d1b57-a8e2-5f87-ae99-6d1dd8974e6c
 
 	measure 'Contraction MRR' = SUM('SaaS KPIs'[contraction_mrr])
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: f78a3ce0-e23e-467f-a693-e31d5d67de95
+		lineageTag: bee3c88a-2558-51ed-949c-d48e145db409
 
 	measure 'Churned MRR' = SUM('SaaS KPIs'[churned_mrr])
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: 3d5c0dc9-6546-4e2a-b2ad-65c756bb4a7c
+		lineageTag: fcc091ce-0bed-5780-adf0-ba43e0690008
 
 	measure 'Contraction MRR Outflow' = -[Contraction MRR]
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: 3a32547e-4d43-4939-a494-b19cd312b2d5
+		lineageTag: b706f1d4-8d72-5a58-9a13-456c762a0523
 
 	measure 'Churned MRR Outflow' = -[Churned MRR]
 		formatString: $#,0.00;($#,0.00);-
-		lineageTag: 662e4f91-e165-400b-88a0-3bd6d120e49d
+		lineageTag: ce3115da-19e7-52ad-9381-5effb145ca55
 
 	partition 'SaaS KPIs' = m
 		mode: import
 		source =
 				let
 				    Source = #table({"reporting_month", "active_customers", "active_subscriptions", "mrr", "new_mrr", "expansion_mrr", "contraction_mrr", "churned_mrr", "new_customers", "lost_customers", "customer_churn_pct", "revenue_churn_pct", "net_new_mrr", "opening_mrr", "bridge_closing_mrr", "bridge_variance"}, {
-				    {#date(2025, 1, 1), 2710, 2710, 149023.08, 149023.08, 0, 0, 0, 2710, 0, 0, 0, 149023.08, 0, 149023.08, 0},
-				    {#date(2025, 2, 1), 5446, 5446, 295840.33, 149063.08, 0, 0, 2245.83, 2784, 48, 1.7712, 1.507, 146817.25, 149023.08, 295840.33, 0},
-				    {#date(2025, 3, 1), 8029, 8029, 432418.92, 140656.5, 0, 0, 4077.92, 2656, 73, 1.3404, 1.3784, 136578.58, 295840.33, 432418.91, 0.01},
-				    {#date(2025, 4, 1), 10611, 10611, 576019.08, 147665, 0, 0, 4064.83, 2672, 90, 1.1209, 0.94, 143600.17, 432418.92, 576019.09, -0.01},
-				    {#date(2025, 5, 1), 13304, 13304, 723913.25, 155064.33, 0, 0, 7170.17, 2813, 120, 1.1309, 1.2448, 147894.16, 576019.08, 723913.24, 0.01},
-				    {#date(2025, 6, 1), 15902, 15902, 862764.83, 146787.75, 0, 0, 7936.17, 2750, 152, 1.1425, 1.0963, 138851.58, 723913.25, 862764.83, 0},
-				    {#date(2025, 7, 1), 18472, 18472, 1001648, 148455.25, 0, 0, 9572.08, 2741, 171, 1.0753, 1.1095, 138883.17, 862764.83, 1001648, 0},
-				    {#date(2025, 8, 1), 20999, 20999, 1139256.67, 149020.25, 0, 0, 11411.58, 2743, 216, 1.1693, 1.1393, 137608.67, 1001648, 1139256.67, 0},
-				    {#date(2025, 9, 1), 23394, 23394, 1269490.08, 144314.5, 0, 0, 14081.08, 2669, 274, 1.3048, 1.236, 130233.42, 1139256.67, 1269490.09, -0.01},
-				    {#date(2025, 10, 1), 25884, 25884, 1403349, 147509.08, 0, 0, 13650.17, 2739, 249, 1.0644, 1.0752, 133858.91, 1269490.08, 1403348.99, 0.01},
-				    {#date(2025, 11, 1), 28303, 28303, 1535712.08, 148257.08, 0, 0, 15894, 2722, 303, 1.1706, 1.1326, 132363.08, 1403349, 1535712.08, 0},
-				    {#date(2025, 12, 1), 30672, 30672, 1665780, 150154.67, 0, 0, 20086.75, 2704, 335, 1.1836, 1.308, 130067.92, 1535712.08, 1665780, 0},
-				    {#date(2026, 1, 1), 32990, 32990, 1794952.75, 148119.75, 0, 0, 18947, 2667, 349, 1.1378, 1.1374, 129172.75, 1665780, 1794952.75, 0},
-				    {#date(2026, 2, 1), 35220, 35220, 1917075, 144751.33, 0, 0, 22629.08, 2628, 398, 1.2064, 1.2607, 122122.25, 1794952.75, 1917075, 0},
-				    {#date(2026, 3, 1), 37543, 37543, 2044906.5, 150310.25, 0, 0, 22478.75, 2741, 418, 1.1868, 1.1726, 127831.5, 1917075, 2044906.5, 0},
-				    {#date(2026, 4, 1), 39821, 39821, 2167993.92, 146684.17, 0, 0, 23596.75, 2720, 442, 1.1773, 1.1539, 123087.42, 2044906.5, 2167993.92, 0},
-				    {#date(2026, 5, 1), 42073, 42073, 2293297.83, 150869.58, 0, 0, 25565.67, 2722, 470, 1.1803, 1.1792, 125303.91, 2167993.92, 2293297.83, 0},
-				    {#date(2026, 6, 1), 44225, 44225, 2412324.92, 145199.25, 0, 0, 26172.17, 2648, 496, 1.1789, 1.1412, 119027.08, 2293297.83, 2412324.91, 0.01}
+				    {#date(2025, 1, 1), 2692, 2692, 153199.62, 153199.62, 0, 0, 0, 2692, 0, 0, 0, 153199.62, 0, 153199.62, 0},
+				    {#date(2025, 2, 1), 5332, 5332, 299793.15, 149040.81, 538.11, 930.33, 2055.06, 2681, 41, 1.523, 1.3414, 146593.53, 153199.62, 299793.15, 0},
+				    {#date(2025, 3, 1), 7931, 7931, 442429.07, 145447.69, 2679.28, 1843.43, 3647.62, 2669, 70, 1.3128, 1.2167, 142635.92, 299793.15, 442429.07, 0},
+				    {#date(2025, 4, 1), 10543, 10543, 587469.73, 149160.63, 2760.91, 2145.6, 4735.28, 2689, 77, 0.9709, 1.0703, 145040.66, 442429.07, 587469.73, 0},
+				    {#date(2025, 5, 1), 13210, 13210, 732249.02, 151624.67, 3941.12, 2799.82, 7986.68, 2801, 134, 1.271, 1.3595, 144779.29, 587469.73, 732249.02, 0},
+				    {#date(2025, 6, 1), 15777, 15777, 873789.13, 149213.79, 5299.43, 3759.61, 9213.5, 2728, 161, 1.2188, 1.2582, 141540.11, 732249.02, 873789.13, 0},
+				    {#date(2025, 7, 1), 18435, 18435, 1019528.74, 153566.38, 6840.97, 3802.55, 10865.19, 2831, 173, 1.0965, 1.2435, 145739.61, 873789.13, 1019528.74, 0},
+				    {#date(2025, 8, 1), 20957, 20957, 1157662.8, 150313.15, 7044.24, 5809.91, 13413.42, 2756, 234, 1.2693, 1.3156, 138134.06, 1019528.74, 1157662.8, 0},
+				    {#date(2025, 9, 1), 23417, 23417, 1291637.09, 147360.95, 8212.06, 6651.18, 14947.54, 2715, 255, 1.2168, 1.2912, 133974.29, 1157662.8, 1291637.09, 0},
+				    {#date(2025, 10, 1), 25990, 25990, 1435937.87, 158123.14, 8920.51, 7381.83, 15361.04, 2858, 285, 1.2171, 1.1893, 144300.78, 1291637.09, 1435937.87, 0},
+				    {#date(2025, 11, 1), 28388, 28388, 1571714.89, 148797.06, 11188.22, 7113.63, 17094.63, 2708, 310, 1.1928, 1.1905, 135777.02, 1435937.87, 1571714.89, 0},
+				    {#date(2025, 12, 1), 30698, 30698, 1702118.73, 143850.63, 11544.35, 7626.47, 17364.67, 2633, 323, 1.1378, 1.1048, 130403.84, 1571714.89, 1702118.73, 0},
+				    {#date(2026, 1, 1), 33114, 33114, 1835501.75, 147604.19, 12649.94, 9000.77, 17870.34, 2749, 333, 1.0848, 1.0499, 133383.02, 1702118.73, 1835501.75, 0},
+				    {#date(2026, 2, 1), 35482, 35482, 1968193.62, 151087.26, 14033.09, 8911.04, 23517.44, 2763, 395, 1.1928, 1.2813, 132691.87, 1835501.75, 1968193.62, 0},
+				    {#date(2026, 3, 1), 37797, 37797, 2096976.05, 148799.15, 15869.22, 11165.37, 24720.57, 2737, 422, 1.1893, 1.256, 128782.43, 1968193.62, 2096976.05, 0},
+				    {#date(2026, 4, 1), 40150, 40150, 2228936.5, 150806.5, 15494.73, 9708.62, 24632.16, 2806, 453, 1.1985, 1.1747, 131960.45, 2096976.05, 2228936.5, 0},
+				    {#date(2026, 5, 1), 42471, 42471, 2360470.45, 151800.09, 16284.44, 10704.93, 25845.65, 2767, 446, 1.1108, 1.1596, 131533.95, 2228936.5, 2360470.45, 0},
+				    {#date(2026, 6, 1), 44774, 44774, 2491328.83, 153234.08, 19296.98, 12396.61, 29276.07, 2805, 502, 1.182, 1.2403, 130858.38, 2360470.45, 2491328.83, 0}
 				    }),
 				    Typed = Table.TransformColumnTypes(Source, {{"reporting_month", type date}, {"active_customers", Int64.Type}, {"active_subscriptions", Int64.Type}, {"mrr", type number}, {"new_mrr", type number}, {"expansion_mrr", type number}, {"contraction_mrr", type number}, {"churned_mrr", type number}, {"new_customers", Int64.Type}, {"lost_customers", Int64.Type}, {"customer_churn_pct", type number}, {"revenue_churn_pct", type number}, {"net_new_mrr", type number}, {"opening_mrr", type number}, {"bridge_closing_mrr", type number}, {"bridge_variance", type number}})
 				in
